@@ -1,0 +1,7 @@
+@EndUserText.label: 'Logistics Lookup APIs Service'
+define service ZLOG_UI_LOOKUP_APIS {
+  expose ZLOG_CDS_I_FREIGHT_UNIT       as FreightUnit;
+  expose ZLOG_CDS_I_DEST_BY_PLANT      as DestinationByPlant;
+  expose ZLOG_CDS_I_DEST_BY_CONSIGNEE  as DestinationByConsignee;
+  expose ZLOG_CDS_I_CARTON_TO_IBD      as CartonToInboundDelivery;
+}
