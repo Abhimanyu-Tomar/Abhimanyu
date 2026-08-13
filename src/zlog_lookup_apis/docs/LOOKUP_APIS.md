@@ -2,17 +2,19 @@
 
 Package of CDS lookup APIs for BTP / `TransportationOrderGenericRequest_In` integration.
 
-## Overview — 3 Lookup APIs
+## Overview — Lookup APIs
 
 | # | CDS View | Purpose | Input | Output |
 |---|----------|---------|-------|--------|
 | 1 | `ZLOG_CDS_I_FREIGHT_UNIT` | Freight Unit by Inbound Delivery | IBD / TM keys via TVARVC filters | `FreightUnit`, loading & destination locations |
 | 2 | `ZLOG_CDS_I_DEST_BY_PLANT` | Destination type by Plant | Last 4 of Consignee (= Plant) | `DestinationType` = X-Store / DC |
 | 3 | `ZLOG_CDS_I_CARTON_TO_IBD` | Inbound Delivery by Carton ID | `CartonId` (EXIDV2) | IBD, product, ship date, PO/STO |
+| 4 | `ZLOG_CDS_I_PKG_DIM_WT` | Package dim/weight by Package ID | `PackageId` (VEKP-EXIDV), PKG items only | `EXIDV2` + summed LAENG/BREIT/HOEHE/NTGEW/TARAG |
 
 Helper / alternate:
 
 - `ZLOG_CDS_I_DEST_BY_CONSIGNEE` — same as #2 but accepts full Consignee ID and derives plant with `right( ConsigneeId, 4 )`
+- `ZLOG_CDS_I_PKG_TO_EXIDV2` / `ZLOG_CDS_I_HU_AGG_BY_EXIDV2` — building blocks for API 4
 - `ZLOG_CDS_I_TVARVC_FU` / `ZLOG_CDS_I_TVARVC_DEST` — TVARVC config helpers
 
 ---

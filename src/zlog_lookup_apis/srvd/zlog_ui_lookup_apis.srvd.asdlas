@@ -4,4 +4,5 @@ define service ZLOG_UI_LOOKUP_APIS {
   expose ZLOG_CDS_I_DEST_BY_PLANT      as DestinationByPlant;
   expose ZLOG_CDS_I_DEST_BY_CONSIGNEE  as DestinationByConsignee;
   expose ZLOG_CDS_I_CARTON_TO_IBD      as CartonToInboundDelivery;
+  expose ZLOG_CDS_I_PKG_DIM_WT         as PackageDimWeight;
 }
